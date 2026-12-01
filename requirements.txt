@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+seaborn
+librosa==0.11.0
+scikit-learn
+tensorflow==2.20.0
+tensorflow-hub==0.16.1
+tf-keras==2.20.1
+# TensorFlow Hub 0.16.1 masih mengimpor pkg_resources.
+setuptools<82
+jupyterlab
+ipykernel

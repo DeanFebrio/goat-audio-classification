@@ -1,0 +1,17 @@
+# Lingkungan lokal dan cache Python/Jupyter
+/.venv/
+/.env
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset lokal, checkpoint, dan log training
+/goat_bleatings/
+/models/
+/logs/
+
+# File lokal editor dan sistem operasi
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
