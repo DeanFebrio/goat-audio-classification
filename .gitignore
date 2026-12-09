@@ -9,6 +9,7 @@ __pycache__/
 /goat_bleatings/
 /models/
 /logs/
+/revised_outputs/
 
 # File lokal editor dan sistem operasi
 /.vscode/
