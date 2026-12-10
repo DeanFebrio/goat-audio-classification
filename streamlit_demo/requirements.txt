@@ -1,0 +1,11 @@
+# Versions the demo was built and tested with (Python 3.11).
+# tensorflow/keras must match the versions that saved the checkpoints.
+streamlit==1.68.0
+tensorflow==2.21.0
+keras==3.13.1
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.3.4
+pandas==2.3.3
+scikit-learn==1.7.1
+plotly==6.8.0

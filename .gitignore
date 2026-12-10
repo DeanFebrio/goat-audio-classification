@@ -10,6 +10,7 @@ __pycache__/
 /models/
 /logs/
 /revised_outputs/
+/presentation/
 
 # File lokal editor dan sistem operasi
 /.vscode/
