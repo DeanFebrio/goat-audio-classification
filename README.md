@@ -20,7 +20,7 @@ Pastikan `python --version` menunjukkan 3.13.x sebelum membuat `.venv`. Jika `py
 
 ### Siapkan dataset
 
-Dataset tidak disertakan di repositori. Salin dataset `goat_bleatings` ke folder yang sama dengan notebook, dengan susunan berikut:
+Dataset `goat_bleatings` berada di folder yang sama dengan notebook, dengan susunan berikut:
 
 ```text
 goat-audio-classification/
@@ -94,4 +94,4 @@ Notebook menyimpan checkpoint berikut di `models/`:
 | BiLSTM | `best_model_bilstm_lvl1.h5` | `best_model_lvl2_bilstm.h5` |
 | YAMNet + MLP | `best_model_lvl1_mlp.h5` | `best_model_lvl2_mlp.h5` |
 
-Notebook menilai model di memori setelah early stopping berdasarkan `val_loss`, sementara checkpoint dipilih berdasarkan `val_accuracy`; keduanya bisa berasal dari epoch berbeda. Kedua percobaan BiLSTM Level 1 memakai nama checkpoint yang sama, jadi percobaan kedua dapat menimpa hasil pertama. Folder dataset, `.venv`, dan checkpoint hasil training diabaikan oleh Git.
+Notebook menilai model di memori setelah early stopping berdasarkan `val_loss`, sementara checkpoint dipilih berdasarkan `val_accuracy`; keduanya bisa berasal dari epoch berbeda. Kedua percobaan BiLSTM Level 1 memakai nama checkpoint yang sama, jadi percobaan kedua dapat menimpa hasil pertama.

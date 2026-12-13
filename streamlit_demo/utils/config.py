@@ -38,14 +38,15 @@ SCHEMES = {
     "official": "Official folder split (reference experiment)",
 }
 
-# Every entry points at checkpoints that exist in revised_outputs/models/.
+# Run IDs identify the saved predictions and their matching live checkpoints.
 PIPELINES = {
     "selected": {
         "name": "Selected pipeline: Compact CNN (L1) + BiLSTM-attention (L2)",
         "short": "Selected (Compact + BiLSTM)",
         "L1": "L1_compact_cnn_mfcc_n1_cw0_lr0.001_s42",
         "L2": "L2_bilstm_att_mfcc_n1_cw0_lr0.0001_s42",
-        "note": "Chosen by validation macro-F1 in the notebook. Its test numbers are the ones reported there.",
+        "note": "Chosen by validation macro-F1 in the notebook. The demo uses a retrained Compact CNN with the "
+                "same settings and split, alongside the original BiLSTM checkpoint.",
     },
     "compact": {
         "name": "Compact CNN (both levels)",

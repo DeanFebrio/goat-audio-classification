@@ -26,12 +26,10 @@ python -m venv .venv-demo
 
 Instalasi pertama butuh internet; setelah itu demo jalan offline. Pakai `requirements.txt` di folder ini, bukan yang di root proyek (versi TensorFlow-nya berbeda dari yang menyimpan checkpoint).
 
-Dataset dan checkpoint tidak masuk Git, jadi salin manual:
-
 ```text
 goat-audio-classification/
 ├── goat_bleatings/            dataset (training/ dan testing/)
-├── revised_outputs/           models/, artifacts/, results/, cache/
+├── revised_outputs/           models/, artifacts/, results/
 ├── model_00.ipynb
 └── streamlit_demo/
 ```
@@ -54,7 +52,7 @@ Kalau dataset ada di tempat lain, set environment variable `GOAT_DATA_ROOT`.
 1. **Project Overview** (30 detik). Tunjuk diagram: Level 2 hanya jalan kalau Level 1 bilang Stres.
 2. **Dataset Explorer** (1 menit). Klik *Random clip*, putar audionya, tunjuk garis-garis harmonik di spektrogram.
 3. **Model Demo** (2 menit). Klik *Goes to Level 2* lalu *Run Classification*. Ulangi dengan *Stops at Level 1*, kemudian *A mistake* supaya audiens lihat model bisa salah dengan sangat yakin.
-4. **Performance Dashboard** (1 menit). Tab official: tunjuk recall Mother-kid separation (0.00 vs 0.76). Pindah ke tab recording: end-to-end 72.0%.
+4. **Performance Dashboard** (1 menit). Tab official: tunjuk recall Mother-kid separation (0.00 vs 0.76). Pindah ke tab recording untuk hasil end-to-end demo.
 5. **Prediction Analysis** (opsional, saat tanya jawab). Filter *Incorrect*, putar salah satu klip.
 
 Sebelum maju: jalankan demo sekali dan klik *Run Classification* di tiap contoh, supaya model sudah ter-load. Cek juga volume speaker.
@@ -64,7 +62,7 @@ Tiga tombol contoh itu sengaja dipilih dari hasil test (yang benar diambil dari 
 ## Hal yang harus diucapkan dengan hati-hati
 
 - Model yang dijalankan di demo dilatih dengan **recording-level split** (train 2.445, val 888, test 799). Angka 2.627 / 668 / 837 adalah **official split**, eksperimen referensi.
-- **End-to-end 72.0% / macro-F1 0.664 berasal dari recording split**, bukan official split. Jangan disandingkan langsung dengan 85.5%.
+- **End-to-end demo: 71,0% / macro-F1 0,651 pada recording split.** Compact CNN Level 1 dilatih ulang dengan konfigurasi dan split yang sama karena checkpoint awal hilang. BiLSTM Level 2 memakai checkpoint asli. Angka 72,0% di notebook adalah hasil run awal.
 - Overlap recording di official split disimpulkan dari nama file. Sebut "kemungkinan membuat skor optimistis", jangan "terbukti data leakage".
 - Semua hasil dari satu seed (42).
 - Compact CNN adalah kandidat terdepan, belum model final yang tervalidasi.
@@ -72,6 +70,7 @@ Tiga tombol contoh itu sengaja dipilih dari hasil test (yang benar diambil dari 
 
 ## Keterbatasan
 
+- GitHub menyertakan Compact CNN Level 1 dan BiLSTM-attention Level 2 untuk inferensi langsung. Perbandingan pipeline lain di dashboard memakai prediksi yang sudah tersimpan. Untuk menjalankan perbandingan langsung, sediakan juga checkpoint pipeline lain beserta artefaknya.
 - **Checkpoint `model_00` tidak ada di disk**, jadi CNN original tidak bisa dijalankan; angkanya diambil dari output tersimpan di notebook.
 - **Checkpoint eksperimen official split juga sudah tidak ada.** Angkanya disimpan di `data/official_*.csv`, disalin dari file hasil run tersebut sebelum foldernya dihapus. Confusion matrix untuk run itu tidak tersedia. Kalau dosen minta bukti, eksperimennya harus dijalankan ulang.
 - YAMNet tidak disertakan (tidak ada checkpoint).
@@ -129,7 +128,7 @@ Diuji 10 Desember 2026 di Windows 11, Python 3.11.14, CPU.
 - semua kombinasi model dan task di Prediction Analysis;
 - checkpoint yang tidak ada menghasilkan error, bukan hasil palsu.
 
-`scripts/build_data.py` memastikan val macro-F1 keenam checkpoint sama dengan `val_results.csv` dan hasil test pipeline terpilih sama dengan output notebook.
+`scripts/build_data.py` memeriksa val macro-F1 terhadap `val_results.csv` dan hasil test terhadap angka acuan demo. Skrip ini memerlukan keenam checkpoint dan cache fitur.
 
 Di browser sungguhan (Microsoft Edge): semua halaman dirender, navigasi sidebar jalan, audio bisa diputar, tidak ada error JavaScript. Screenshot ada di `screenshots/`.
 

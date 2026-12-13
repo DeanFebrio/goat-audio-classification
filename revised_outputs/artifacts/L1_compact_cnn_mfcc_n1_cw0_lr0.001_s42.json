@@ -1,0 +1,30 @@
+{
+  "run_id": "L1_compact_cnn_mfcc_n1_cw0_lr0.001_s42",
+  "cfg": {
+    "level": "L1",
+    "arch": "compact_cnn",
+    "feature": "mfcc",
+    "normalize": true,
+    "class_weight": false,
+    "lr": 0.001,
+    "seed": 42
+  },
+  "classes": [
+    "Aktivitas Normal",
+    "Birahi",
+    "Stres"
+  ],
+  "input_kind": "cnn",
+  "normalize": true,
+  "preprocess": {
+    "sr": 22050,
+    "clip_seconds": 2.0,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "trim_silence": false,
+    "trim_top_db": 60,
+    "peak_normalize": false
+  }
+}

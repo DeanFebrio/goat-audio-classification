@@ -107,9 +107,8 @@ with recording_tab:
                                    "macro_precision": "Macro precision", "macro_recall": "Macro recall"}.get)
     ui.plot(viz.grouped_bars(summary, "task", metric, "model", colors, None, percent=metric == "accuracy",
                              height=420))
-    st.caption("Level 2 here is scored on truly-Stres clips only; end-to-end includes Level 1's routing mistakes. "
-               "The notebook reported test results for the selected pipeline only; the other three rows were "
-               "computed afterwards for this demo and played no part in model selection.")
+    st.caption("Level 2 here is scored only on clips labelled Stres. End-to-end includes Level 1's routing "
+               "mistakes. The demo's Compact CNN Level 1 was retrained using the notebook configuration and split.")
 
     st.subheader("Confusion matrices")
     key = st.selectbox("Model", list(config.PIPELINES), format_func=lambda k: config.PIPELINES[k]["name"])
@@ -133,9 +132,13 @@ with validation_tab:
                  .style.format({"val_accuracy": "{:.1%}", "val_macro_f1": "{:.3f}", "n_params": "{:,}",
                                 "lr": "{:g}"}), hide_index=True, width="stretch")
     run_id = st.selectbox("Training curves of run", view.run_id.tolist())
-    hist = data_loader.history(run_id)
-    left, right = st.columns(2)
-    with left:
-        ui.plot(viz.training_curves(hist, "loss", "Loss"))
-    with right:
-        ui.plot(viz.training_curves(hist, "accuracy", "Accuracy"))
+    try:
+        hist = data_loader.history(run_id)
+    except FileNotFoundError:
+        st.info("Training curves are unavailable for this run.")
+    else:
+        left, right = st.columns(2)
+        with left:
+            ui.plot(viz.training_curves(hist, "loss", "Loss"))
+        with right:
+            ui.plot(viz.training_curves(hist, "accuracy", "Accuracy"))
