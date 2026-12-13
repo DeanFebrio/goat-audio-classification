@@ -70,7 +70,7 @@ Tiga tombol contoh itu sengaja dipilih dari hasil test (yang benar diambil dari 
 
 ## Keterbatasan
 
-- GitHub menyertakan Compact CNN Level 1 dan BiLSTM-attention Level 2 untuk inferensi langsung. Perbandingan pipeline lain di dashboard memakai prediksi yang sudah tersimpan. Untuk menjalankan perbandingan langsung, sediakan juga checkpoint pipeline lain beserta artefaknya.
+- Inferensi langsung tersedia untuk pipeline pilihan, Compact CNN di kedua level, dan BiLSTM-attention di kedua level. Evaluasi VGG di dashboard memakai prediksi yang sudah tersimpan; checkpoint VGG untuk inferensi langsung tidak disertakan.
 - **Checkpoint `model_00` tidak ada di disk**, jadi CNN original tidak bisa dijalankan; angkanya diambil dari output tersimpan di notebook.
 - **Checkpoint eksperimen official split juga sudah tidak ada.** Angkanya disimpan di `data/official_*.csv`, disalin dari file hasil run tersebut sebelum foldernya dihapus. Confusion matrix untuk run itu tidak tersedia. Kalau dosen minta bukti, eksperimennya harus dijalankan ulang.
 - YAMNet tidak disertakan (tidak ada checkpoint).
