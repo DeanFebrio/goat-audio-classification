@@ -6,7 +6,6 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Dataset lokal, checkpoint, dan log training
-/goat_bleatings/
 /models/
 /logs/
 /revised_outputs/
@@ -17,3 +16,4 @@ __pycache__/
 /.idea/
 .DS_Store
 Thumbs.db
+*.zip
