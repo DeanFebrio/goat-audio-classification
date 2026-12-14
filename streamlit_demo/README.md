@@ -70,7 +70,7 @@ Tiga tombol contoh itu sengaja dipilih dari hasil test (yang benar diambil dari 
 
 ## Keterbatasan
 
-- Inferensi langsung tersedia untuk pipeline pilihan, Compact CNN di kedua level, dan BiLSTM-attention di kedua level. Evaluasi VGG di dashboard memakai prediksi yang sudah tersimpan; checkpoint VGG untuk inferensi langsung tidak disertakan.
+- Repositori menyertakan checkpoint untuk keempat pipeline. Checkpoint VGG disimpan lewat Git LFS; jalankan `git lfs pull` jika file VGG belum tersedia di clone lokal.
 - **Checkpoint `model_00` tidak ada di disk**, jadi CNN original tidak bisa dijalankan; angkanya diambil dari output tersimpan di notebook.
 - **Checkpoint eksperimen official split juga sudah tidak ada.** Angkanya disimpan di `data/official_*.csv`, disalin dari file hasil run tersebut sebelum foldernya dihapus. Confusion matrix untuk run itu tidak tersedia. Kalau dosen minta bukti, eksperimennya harus dijalankan ulang.
 - YAMNet tidak disertakan (tidak ada checkpoint).

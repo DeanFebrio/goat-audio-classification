@@ -1,0 +1,32 @@
+{
+  "run_id": "L2_vgg_cnn_mfcc_n1_cw0_lr0.0001_s42",
+  "cfg": {
+    "level": "L2",
+    "arch": "vgg_cnn",
+    "feature": "mfcc",
+    "normalize": true,
+    "class_weight": false,
+    "lr": 0.0001,
+    "seed": 42
+  },
+  "classes": [
+    "Injury or death",
+    "Mother-kid separation",
+    "Parturition",
+    "Presence of unknown visitors",
+    "Social isolation"
+  ],
+  "input_kind": "cnn",
+  "normalize": true,
+  "preprocess": {
+    "sr": 22050,
+    "clip_seconds": 2.0,
+    "n_fft": 2048,
+    "hop_length": 512,
+    "n_mels": 128,
+    "n_mfcc": 40,
+    "trim_silence": false,
+    "trim_top_db": 60,
+    "peak_normalize": false
+  }
+}
